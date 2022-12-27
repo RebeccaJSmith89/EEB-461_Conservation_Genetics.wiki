@@ -48,7 +48,9 @@ p = 2/3
 ```
 p <-2/3 
 all.equal (p^2, 2*p*(1-p))
+points (p, p^2, lwd=2, cex=2) #add circle to graph at intersecting point
 ```
+### Simulating Genotypes
 
 
 
