@@ -14,5 +14,22 @@ Start by giving the allele frequency
 and the homozygote genotype frequency 
 ``p^2``
 
+What about the heterzyogote genotype frequencies? According to Hardy-Weinburg principle, if the homozygote exists as p^2, then heterozygotes exist in a population with a frequency of 2p(1-p), where 1-p = q. 
+
+We can observe the expected genoytpe frequencies over a range of possible allele frequencies by plotting their relationship. 
+``curve (x^2, 0, 1) ``
+
+The above curve fxn generated an image with a smooth line representing the relationship between x (x-axis) and x^2 (y-axis). **How can you interpret this graph?**
+
+Now we can make the graph a little fancier and add labels and colors. yay. 
+
+
+```
+curve (x^2, 0, 1, xlab= "Allele Frequencies", ylab= "Genotype Frequencies", col = "green", lwd=2)
+text (0.6, 0.2, "homozygotes", col= "green")
+``` 
+
+
+
 
 
