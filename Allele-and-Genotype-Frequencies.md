@@ -3,3 +3,4 @@
 
 ###As always, start by setting your working directory in R studio. And library in the popgenr package 
 `` library ("popgenr") ``
+
