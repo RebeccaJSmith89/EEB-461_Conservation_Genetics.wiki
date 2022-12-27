@@ -19,8 +19,7 @@ What about the heterzyogote genotype frequencies? According to Hardy-Weinburg pr
 We can observe the expected genoytpe frequencies over a range of possible allele frequencies by plotting their relationship. 
 ``curve (x^2, 0, 1) ``
 
-The above curve fxn generated an image with a smooth line representing the relationship between x (x-axis) and x^2 (y-axis). **How can you interpret this graph?**
-
+The above curve fxn generated an image with a smooth line representing the relationship between x (x-axis) and x^2 (y-axis).
 Now we can make the graph a little fancier and add labels and colors. yay. 
 
 
@@ -28,7 +27,13 @@ Now we can make the graph a little fancier and add labels and colors. yay.
 curve (x^2, 0, 1, xlab= "Allele Frequencies", ylab= "Genotype Frequencies", col = "green", lwd=2)
 text (0.6, 0.2, "homozygotes", col= "green")
 ``` 
+ **How can you interpret this graph?** **What about heterozygote frequencies?**
 
+```
+curve (2*x* (1-x), 0, 1, add=TRUE, xlab = "Allele Frequences", ylab = "Genotype Frequencies", col= "blue", lwd =2)
+text (0.25, 0.5, "heterozygotes", col= "blue")
+```
+**Discuss what you are seeing on your graph, in terms of allele and genotype frequencies**. 
 
 
 
