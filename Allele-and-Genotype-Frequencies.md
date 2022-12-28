@@ -155,6 +155,14 @@ Try recreating Allele and Genotype frequencieds with 1000 replicates.
 
 ## Calculate Allele frequencies from real data
 
+```
+curve(x^2, 0,1, xlab= "Allele Frequencies", ylab= "Genotype Frequencies", col= "green", lwd=2)
+text(0.6, 02, "Homozygote", col="green")
+curve(2*x*(1-x), 0,1, add=TRUE, xlab= "Allele Frequencies", ylab="Genotype Frequencies", col="blue", lwd=2)
+text(0.25, 0.5, "Heterzygotes" col="blue")
+points(snp$p, snp$hom, pch=19, col="green") #pch is "plotting character" and gives a solid, filled in point.
+points(snp$p, snp$het, pch =19, col="blue")
+```
 
 
 
