@@ -1,0 +1,1 @@
+First start with only 2 alleles, then move onto multiple alleles / microsatellites. 
