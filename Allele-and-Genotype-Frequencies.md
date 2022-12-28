@@ -164,5 +164,5 @@ points(snp$p, snp$hom, pch=19, col="green") #pch is "plotting character" and giv
 points(snp$p, snp$het, pch =19, col="blue")
 ```
 
-
+**Do the observed points agree with the distribution of expected data?** 
 
