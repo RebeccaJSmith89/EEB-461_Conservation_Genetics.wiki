@@ -6,6 +6,8 @@ As always, start by **setting your working directory** in R studio. And library 
 
 Let's establish a few definitions. An **allele** is a genetic variant. We will talk about alleles usually as Single Nucleotide Polymorphisms (SNPs), where there is just a one base pair is changed. For example, the DNA sequence GTAG[C]TAGAC is changed to GTAG[T]TAGAC. The base in brackets is polymorphic, and at that site, the sequence either contains the C base or the T base. Alleles have **frequencies** in populations. How often do we see the [T] allele or the [C] allele in the population. We can multiply the allele frequencies to get **genotype** frequencies in a population. We will also assume organism are diploid in our exercises, so each organism will have two copies of their genome, and two alleles at a single locus. In our example above, an organims could be **homozygote** for T or C: CC or TT, or **heterzygote** CT. Three possible genotypes in total. 
 
+**Becca add HW definitons**
+
 ## Allele and Genotype Frequencies
 The T allele will be at some frequency, _p_ in the population, a _p_ can be a value from 0 to 1. If we randomly draw an individual from the population, what is the probability that individual will have the T allele at this polymorphic locus? The probability of drawing at T allele is equal to its frequency _p_. To calculate the homozygote genotype frequency of _p_ we square it, p x p = p2. Let's set this up in R. 
 
@@ -81,7 +83,7 @@ for (i in 1: popsize) {
 }
 Afreq<- Acount/ (popsize*2)
 ```
-Everyone's will be slightly different, but close to .2, because of the randomness from the first forloop. You can set up another forloop to cound the a allele
+Everyone's will be slightly different, but close to .2, because of the randomness from the first forloop. You can set up another forloop to count the a allele
 
 ```
 acount<- 0
@@ -121,4 +123,38 @@ Hcount
 Hetfreq<-Hcount/(popsize)
 AAfreq<- AAcount/ (popsize)
 ```
-**We have the AA, and the Aa frequency, how can we find the aa homozygote witout making another loop?**
+**We have the AA, and the Aa frequency, how can we find the aa homozygote without making another loop?**
+
+Now let's plot this. We will make our 3 simulated/ "observed" points, with X,Y coordinates, where the X coordinate is going to the the A allele frequency (calculated above =0.2ish) and the Y coordinate is one of the genotype frequencies. Then we will add our expected range, which is the HWP.
+
+```
+plot(Afreq, Hetfreq, xlab = "Allele Frequency", ylab= "Genotype Frequency", ylim= c(0,1), xlim=c(0,1), col="blue") 
+
+par(new=TRUE) #use this line to keep preceding plot, so multiple plots can be adde
+
+plot(Afreq, AAfreq, xlab= " ", ylab= " ", ylim=c(0,1), xlim=c(0,1), col="green")
+
+par(new=TRUE)
+
+plot(Afreq, aafreq, xlab= " ", ylab= " ", ylim=c(0,1), xlim=c(0,1),col="red") 
+
+curve(2*x* (1-x), 0, 1, add=TRUE, ylab=NULL, lwd=2, ylim=c(0,1), col="darkblue")
+
+curve(x**2, 0, 1, add=TRUE, ylab=NULL, lwd=2, ylim=c(0,1), col="darkgreen")
+
+curve((1-x)**2, 0, 1, add=TRUE, ylab=NULL, lwd=2, ylim=c(0,1), col="darkred")
+
+text(0.5, 0.7, "Aa", col ="blue")
+text(0.9, 0.7, "AA", col ="green")
+text(0.1, 0.7, "Aa", col ="red")
+
+```
+
+**Do our observed and expected points match or are have our observed points deviated from the expected frequency ranges?**
+Try recreating Allele and Genotype frequencieds with 1000 replicates. 
+
+## Calculate Allele frequencies from real data
+
+
+
+
