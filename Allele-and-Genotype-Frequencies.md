@@ -4,7 +4,7 @@ Much of pop gen concerns itself with establishing expectations for genetic varia
 As always, start by **setting your working directory** in R studio. And library in the popgenr package 
 `` library ("popgenr") ``
 
-Let's establish a few definitions. An **allele** is a genetic variant. We will talk about alleles usually as Single Nucleotide Polymorphisms (SNPs), where there is just a one base pair is changed. For example, the DNA sequence GTAG[C]TAGAC is changed to GTAG[T]TAGAC. The base in brackets is polymorphic, and at that site, the sequence either contains the C base or the T base. Alleles have **frequencies** in populations. How often do we see the [T] allele or the [C] allele in the population. We can multiply the allele frequencies to get **genotype** frequencies in a population. We will also assume organism are diploid in our exercises, so each organism will have two copies of their genome, and two alleles at a single locus. In our example above, an organims could be **homozygote **for T or C: CC or TT, or **heterzygote** CT. Three possible genotypes in total. 
+Let's establish a few definitions. An **allele** is a genetic variant. We will talk about alleles usually as Single Nucleotide Polymorphisms (SNPs), where there is just a one base pair is changed. For example, the DNA sequence GTAG[C]TAGAC is changed to GTAG[T]TAGAC. The base in brackets is polymorphic, and at that site, the sequence either contains the C base or the T base. Alleles have **frequencies** in populations. How often do we see the [T] allele or the [C] allele in the population. We can multiply the allele frequencies to get **genotype** frequencies in a population. We will also assume organism are diploid in our exercises, so each organism will have two copies of their genome, and two alleles at a single locus. In our example above, an organims could be **homozygote** for T or C: CC or TT, or **heterzygote** CT. Three possible genotypes in total. 
 
 ## Allele and Genotype Frequencies
 The T allele will be at some frequency, _p_ in the population, a _p_ can be a value from 0 to 1. If we randomly draw an individual from the population, what is the probability that individual will have the T allele at this polymorphic locus? The probability of drawing at T allele is equal to its frequency _p_. To calculate the homozygote genotype frequency of _p_ we square it, p x p = p2. Let's set this up in R. 
@@ -51,6 +51,8 @@ all.equal (p^2, 2*p*(1-p))
 points (p, p^2, lwd=2, cex=2) #add circle to graph at intersecting point
 ```
 ## Simulating Genotypes
+Now let's simulate allele frequencies and genotype frequencies. We'll mave a vector with the alleles in the population, and a vector with individuals in the population. Then we can create a matrix that includes all of our indidivudals in the populatin, each with two alleles (because they are diploids). 
+we will create individual genotypes using a for loop to randomly choose alleles in our population.
 
 ```
 allele <- c(rep("A", 2), rep("a",8))
@@ -64,8 +66,59 @@ for(i in 1:popsize) {
 
 }
 ```
+Ok, so now you have a population with 100 individuals, each with two alleles, (either A, or a), giving them a heterzygote or homozygote genotype. Now, lets calculate the allele frequencies of the A allele and the a allele. 
 
+```
+Acount<- 0
+for (i in 1: popsize) {
+  if(pop[i, 1]=="A") {
+    Acount <- Acount+1
+    
+  }
+  if (pop [i,2] == "A"){
+    Acount<- Acount +1
+  }
+}
+Afreq<- Acount/ (popsize*2)
+```
+Everyone's will be slightly different, but close to .2, because of the randomness from the first forloop. You can set up another forloop to cound the a allele
 
+```
+acount<- 0
+for (i in 1: popsize) {
+  if(pop[i, 1]=="a") {
+    acount <- acount+1
+    
+  }
+  if (pop [i,2] == "a"){
+    acount<- acount +1
+  }
+}
+afreq<- acount/ (popsize*2)
+```
+**What is the allele frequency of the "a" allele?** **What is another way to write that? Hint: think in HW terms**
 
+Now let's count genotype frequencies? **What are the three possible genotypes at this locus?**
 
-
+```
+Hcount<- 0
+AAcount <-0
+for (i in 1:popsize) {
+  if(pop [i,1] == "A"){
+    if (pop[i,2]== "a"){
+      Hcount<- Hcount+1
+    }else{
+        AAcount<- AAcount+1
+      }
+  }
+  if (pop[i,1]=="a"){
+    if(pop[i,2]=="A"){
+      Hcount <- Hcount+1
+    }
+  }
+}
+Hcount
+Hetfreq<-Hcount/(popsize)
+AAfreq<- AAcount/ (popsize)
+```
+**We have the AA, and the Aa frequency, how can we find the aa homozygote witout making another loop?**
