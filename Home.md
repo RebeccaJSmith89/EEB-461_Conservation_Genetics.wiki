@@ -4,3 +4,5 @@ Welcome to the EEB-463_Conservation_Genetics wiki! These lessons follow the Popu
 Each chapter is broken down into seperate pages with code blocks and explanations. The pages are listed on the right hand side of this home page.
 
 **Add syllabus schedule**
+
+
