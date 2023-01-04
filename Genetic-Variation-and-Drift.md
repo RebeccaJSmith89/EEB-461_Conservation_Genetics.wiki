@@ -15,7 +15,8 @@ choose(10, 3) #n = 10 and 3 is the black alleles
 ```
 That is 120 combinations, .3 chance of getting black alleles x 3 total alleles, and .7 chance of getting a white allele x 7 total alleles. Suggesting a .26 or 26% of keeping the same exact allele frequency in the subsequent generation, with the same number of individuals. Let's put this in terms of a binomial probaility : n is the total sample size (10) and k is the number of observed variants we are interested in (3), and p is the frequency of that type (.3). So in a small population, there is about a 1/4 chance that the allele frequency stays the same in the next generation. Or.. there is about **3/4 chance that it will change in the next generation**
 
-P(k out of n) = 
+P(k out of n) = ${n\choose k}$ $\cdot p^k(1-p)^{n-k}$
+
 
 ### Drift: Small population size versus large population size
 The larger the population, the smaller we expect the deviation to be by chance. Genetic drift is essentially evolutionary sampling error, and devations between generations are greater in populations with smaller sample sizes. 
