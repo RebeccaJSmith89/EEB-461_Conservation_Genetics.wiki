@@ -21,5 +21,45 @@ P(k out of n) = ${n\choose k}$ $\cdot p^k(1-p)^{n-k}$
 ### Drift: Small population size versus large population size
 The larger the population, the smaller we expect the deviation to be by chance. Genetic drift is essentially evolutionary sampling error, and devations between generations are greater in populations with smaller sample sizes. 
 
+### Individual-based model of drift
+
+```
+set.seed (4) 
+N<-10
+p1<- 1/ (2*N)
+gens<-100
+reps<-10
+
+#initial number of alleles in the population 
+nA2 <- round(2*N*p1)
+nA1 <- 2*N-nA2
+
+pop1<- c(rep("A1", nA1), rep("A2", nA2))
+
+#create object to store final allele frequencies
+freqs <- numeric()
+# create plot to illustrate allele frequencies over time
+plot(x=NULL, y=NULL, xlim=c(0,gens),ylim=c(0,1), xlab="generation", ylab="allele frequency")
+
+# loop through replicates:
+for(i in 1:reps){
+  p <- p1
+  pop <- pop1
+  # loop through generations:
+  for(j in 1:gens){
+    newpop <- sample(pop, size=length(pop), replace=TRUE)
+    newp <- sum(newpop=="A2")/length(newpop)
+    p<-c(p, newp)
+    pop<- newpop
+  }
+  freqs[i] <- p[gens]
+  lines(x=0:gens, y=p, lwd=2)
+}
+
+```
+![IBM_10N](https://user-images.githubusercontent.com/111791659/210616846-8abb3ff6-871a-4461-9b59-2a36585c3975.jpeg)
+![IBM_100N](https://user-images.githubusercontent.com/111791659/210616869-4410d667-ce22-424c-b2d6-5ef65a036bba.jpeg)
+
+
 ### Quantifying variation
 
