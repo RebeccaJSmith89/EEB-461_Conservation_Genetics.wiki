@@ -1,4 +1,4 @@
-# Statistical Tests
+# Statistical Tests $\chi^2$ 
 Now we know about Hardy-Weinberg assumptions, and how to calcute allele and genotype frequency expectations, and compare to our observed data. The next step is to use the Chi-squared statistical test and explore if our observed genotype frequencies are deviating from our expecations based on Hardy-Weinberg predictions. However, the chi-squared test is a comparison between **observed and expected numbers, not frequencies.** So we must calculate expected frequencies, and then multiply by the population size, to get an expected number of individuals, in the population, with those genotype frequencies.
 
 ## Chi-squared test calcuations
@@ -31,8 +31,14 @@ ESS<-n *(p^2)
 expegf<- c(EAA, EAS, ESS)
 obsgf<- c(AA, AS, SS) #keep in same order for next line to work 
 ```
+**becca notes $\sum$ and $\frac{1}{2}$ 
 
-now calculate chi-sq
+display equation
+ $$
+\frac{1}{2}
+$$
+
+now calculate chi-sq 
 ```
 chi2<- sum((expegf-obsgf)^2/expegf)
 ```
