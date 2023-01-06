@@ -107,7 +107,9 @@ for(i in 1:reps) {
   lines(x=1:gen, y=p, lwd=2, col=colors[i])
 }
 
+Try changing the starting allele frequency to p=.5 and p=.75, and upping the replications to 500. What do you notice about the mean allele frequency?
 
+**There is no bias favoring one allele over the others, with drift alone**
 
 ### Quantifying variation
 
