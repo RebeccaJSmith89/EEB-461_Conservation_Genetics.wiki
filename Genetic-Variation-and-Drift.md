@@ -60,6 +60,54 @@ for(i in 1:reps){
 ![IBM_10N](https://user-images.githubusercontent.com/111791659/210616846-8abb3ff6-871a-4461-9b59-2a36585c3975.jpeg)
 ![IBM_100N](https://user-images.githubusercontent.com/111791659/210616869-4410d667-ce22-424c-b2d6-5ef65a036bba.jpeg)
 
+### Binomial Model
+
+#binomial model
+initial_p<- 0.05 #starting allele frequency of p allele 
+gen<-100 #simulation will run for 100 generations
+reps<- 10 #run 10 replicates of each simulation
+colors<- rainbow(reps) #colors for graph
+N <- 10 # set a small pop size
+
+plot (x=NULL, y=NULL, xlim=c(1, gen), ylim=c(0,1), xlab="Generations", ylab= "Allele Frequency") #empty plot to start
+
+#for loop: for each replicate, draw new copy numbers of allele per generation, then reset the allele frequency 'p' and use that frequency for next generation
+
+rbinom(n=10, size=2*N, prob=.25)# n is the number of replicates (for 1 population, you want 1 replicate); size = number of alleles in population, prob = starting AF, or AF in parentsxvb 
+
+for(i in 1:reps) {
+  p<-initial_p
+  for(j in 1:(gen-1) {
+    a<-rbinom(n=1, size=2*N, prob=p[j]) #AF as single number
+    f<- a/(2*N)
+    p<- c(p,f)
+    print(p) #points on a graph to build the line over x gens
+  }
+  lines(x=1:gen, y=p, lwd=2, col=colors[i])
+}
+
+#large
+initial_p<- 0.05 #starting allele frequency of p allele 
+gen<-100 #simulation will run for 100 generations
+reps<- 10 #run 10 replicates of each simulation
+colors<- rainbow(reps) #colors for graph
+N2 <- 10 #small pop
+
+plot (x=NULL, y=NULL, xlim=c(1, gen), ylim=c(0,1), xlab="Generations", ylab= "Allele Frequency") #empty plot to start
+
+#for loop: for each replicate, draw new copy numbers of allele per generation, then reset the allele frequency 'p' and use that frequency for next generation
+
+for(i in 1:reps) {
+  p<-initial_p
+  for(j in 1: (gen-1)) {
+    a<-rbinom(n=1, size=2*N2, prob=p[j])
+    f<- a/(2*N2)
+    p<- c(p,f)
+  }
+  lines(x=1:gen, y=p, lwd=2, col=colors[i])
+}
+
+
 
 ### Quantifying variation
 
