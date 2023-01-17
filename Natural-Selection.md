@@ -55,3 +55,5 @@ lines(x=1:gen, y=p2, lwd=2, col= "green")
 lines(x=1:gen, y=p3, lwd=2, col= "darkred")
 lines(x=1:gen, y=p4, lwd=2, col= "cyan")
 ```
+Now you can see how a different selection coefficient can change allele frequencies generation after generation. Can you see that alleles with a higher selection coefficient have an adavantage? 
+
