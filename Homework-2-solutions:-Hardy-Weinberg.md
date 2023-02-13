@@ -37,13 +37,87 @@ Now assume that our Gen 1 created equal ratios of male and female **offspring** 
 
 Question 3Bonus: Sex linked: 
 
-### Question 4. For each locus, test the null hypothesis of Hardy-Weinberg proportions (from tiger salamander data) 
-Here is my code: 
+### Question 4. For each locus, test the null hypothesis of Hardy-Weinberg proportions (from tiger salamander data). I reused the same code and changed the observed genotype numbers at each locus. 
+
+```
+#Locus Dlx3	
+N<-51 #population size
+CCob<- 12	
+CMob<-28	
+MMob<-11
+#now calculate the C allele frequency from the observed genotypes
+
+Cfreq<- (CCob + (CMob/2))/ N  #.51
+Mfreq <- 1 - Cfreq #.49
+
+#Now multiply the allele frequencies by N to get expected counts of individuals with each genotype
+
+CCex<-N* (Cfreq)^2 #13
+CMex <- N* 2* (Cfreq * Mfreq) #26
+MMex<- N* (Mfreq)^2 #12
+
+#now chisq test to get a p value
+chi2<-(CCex-CCob)^2/CCex +(CMex-CMob)^2/CMex +(MMex-MMob)^2/MMob
+
+pvalue <- pchisq (chi2, df=1, lower.tail=FALSE)
+c(stat=chi2, pvalue=pvalue)
+## fail to reject null hypothsis; at this loci, population is in HWE
 
 ```
 
+```
 
+#Locus Gnat1
+N<-51 #population size
+CCob<- 18	
+CMob<-18	
+MMob<-15
+#now calculate the C allele frequency from the observed genotypes
 
-### Question 5. 
+Cfreq<- (CCob + (CMob/2))/ N  #.53
+Mfreq <- 1 - Cfreq #.47
 
-Essentially we want to think about what would cause a deviation from HW in just 1 loci and not the other 2? Likely this could be explained by Natural Selection. Mutation, Migration, and non random mating (assortative mating) would affect all loci in individuals, not just a single locus.
+#Now multiply the allele frequencies by N to get expected counts of individuals with each genotype
+
+CCex<-N* (Cfreq)^2 #14
+CMex <- N* 2* (Cfreq * Mfreq) #26
+MMex<- N* (Mfreq)^2 #11
+
+#now chisq test to get a p value
+chi2<-(CCex-CCob)^2/CCex +(CMex-CMob)^2/CMex +(MMex-MMob)^2/MMob
+
+pvalue <- pchisq (chi2, df=1, lower.tail=FALSE)
+c(stat=chi2, pvalue=pvalue)
+#pvalue = .04; reject the null; at this locus, population is NOT in HWE
+
+```
+```
+
+#Locus Gnat2
+N<-51 #population size
+CCob<- 6	
+CMob<-23	
+MMob<-22
+#now calculate the C allele frequency from the observed genotypes
+
+Cfreq<- (CCob + (CMob/2))/ N  #.35
+Mfreq <- 1 - Cfreq #.65
+
+#Now multiply the allele frequencies by N to get expected counts of individuals with each genotype
+
+CCex<-N* (Cfreq)^2 #6
+CMex <- N* 2* (Cfreq * Mfreq) #23
+MMex<- N* (Mfreq)^2 #22
+
+#now chisq test to get a p value
+chi2<-(CCex-CCob)^2/CCex +(CMex-CMob)^2/CMex +(MMex-MMob)^2/MMob
+
+pvalue <- pchisq (chi2, df=1, lower.tail=FALSE)
+c(stat=chi2, pvalue=pvalue)
+#pvalue= .9, fail to reject the null; this population is in HWE at this locus
+
+```
+
+### Question 5. Suggest a hypothesis to explain the results of your HW tests. Keep in mind that the data consist of three loci from the exact same sample of individuals.
+
+We want to think about what would cause a deviation from HW in just 1 loci and not the other 2, in the **same exact population**? In order for a population to be in HWE at a locus, the HW assumptions need to be met. Remember, those are... no mutation, no migration, no natural selection. In class we talked about how mutations have little effect on the populations, and are lost almost as fast as the entered the population. Next is migration, we which would be new individuals entering the popualation. We know this isn't the case here, because we have the same population number at each locus. Therefore, we are left with Natural Selection. Natural selection has the power to affect a single loci. Additionally, Mutation, Migration, and non random mating (assortative mating) would affect all loci in individuals, not just a single locus.
