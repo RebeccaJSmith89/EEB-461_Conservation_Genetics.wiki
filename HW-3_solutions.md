@@ -1,3 +1,5 @@
+```
+
 ## drift homework
 #Q1: For a population size of 100 and 100 generations and 500 replicates, show the graph of allele frequency over time when the starting allele frequency is 0.25, 0.5, and 0.75 (Three graphs, each with 500 lines). ALSO compute the average allele frequency at the end of 100 generations (three averages). Does this confirm that the average allele frequency is about equal to the initial allele frequency?
 
@@ -167,7 +169,7 @@ mtext("avg\nN", side=4, line=.5, las=1, at=mean(pop_sizes))
 mtext("Ne", side=4, line=.5, las=1, at=hm)
 
 
-
+```
 
 
 
