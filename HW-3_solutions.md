@@ -1,0 +1,179 @@
+## drift homework
+#Q1: For a population size of 100 and 100 generations and 500 replicates, show the graph of allele frequency over time when the starting allele frequency is 0.25, 0.5, and 0.75 (Three graphs, each with 500 lines). ALSO compute the average allele frequency at the end of 100 generations (three averages). Does this confirm that the average allele frequency is about equal to the initial allele frequency?
+
+
+# set seed to make random replicates reproducible
+set.seed(4)
+# set population size
+N <- 100
+# set starting allele frequency
+p1<-0.25
+# set a number of generations to simulate
+gens <- 100
+# set a number of replicate simulations to run
+reps <- 500
+colors<-rainbow(reps)
+# initial population
+nA2 <- round(2*N*p1)
+nA1 <- 2*N-nA2
+pop1 <- c(rep("A1",nA1),rep("A2", nA2))
+
+# create object to store final allele frequencies
+freqs1 <- numeric()
+# create plot to illustrate allele frequencies over time
+plot(x=NULL, y=NULL, xlim=c(0,gens),ylim=c(0,1), xlab="generation", ylab="allele frequency")
+
+# loop through replicates:
+for(i in 1:reps){
+  p <- p1
+  pop <- pop1
+  # loop through generations:
+  for(j in 1:gens){
+    newpop <- sample(pop, size=length(pop), replace=TRUE)
+    newp <- sum(newpop=="A2")/length(newpop)
+    p<-c(p, newp)
+    pop<- newpop
+  }
+  freqs1[i] <- p[gens]
+  lines(x=0:gens, y=p, lwd=2, col=colors[i])
+}
+table(freqs1)
+mean((freqs1))# at starting p=.25, then mean p (after 500reps/100 gens) =.248 so basically same as starting
+
+#starting p=.5 mean = .499
+#starting p=.75 mean =.73
+
+#q2: 2) Using those simulations, which allele is most likely to be lost when p < 0.5 and which when p > 0.5? (Let p be the frequency of A1 and 1-p the frequency of A2)
+
+
+#p>.5; q gets lost
+sum(freqs1==0)/reps #.01
+sum(freqs1==1)/reps #.298
+
+#p<.5; p gets lost
+
+
+
+#Q4 Graph the expected decay of heterozygosity (without mutation) for N=50, N=100, and N=500 (Three lines on one graph). Set H0 to 0.5 and number of generations to 100. Label the graph so we can see how population size affects the loss of diversity.
+
+#BONUS: Go back to your stochastic simulations and graph average heterozygosity over time. How well does it match the expected decay?
+
+# specify an arbitary number of generations to look at
+gens <- 100
+# specify an arbitrary population size
+N <- c(50, 100, 500)
+# specify a starting gene diversity
+H0 <- 0.5
+# Create an object to hold the gene diversities for all generations
+Ht <- matrix(ncol=3, nrow=gens+1)
+Ht[1,]<- rep(H0,3)
+head(Ht)
+
+# loop through generations
+for(i in 1:gens){
+  Ht[i+1,] <- (1-1/(2*N))*Ht[i,]
+}
+# because we started with generation zero
+generations <- 0:gens
+# now plot
+plot(generations, Ht[, 1], ylim= c(.1,.6), type="l", main="Decay of heterozygosity", lwd=2, col= "purple")
+lines(generations, Ht[, 2], lwd=2, col="green")
+lines(generations, Ht[,3], lwd=2, col="blue")
+text(x=20, y=.3, "N=50")
+text(x=80, y=.4, "N=100")
+text(x=80, y=.55, "N=500")
+
+#bonus BONUS: Go back to your stochastic simulations and graph average heterozygosity over time. How well does it match the expected decay?
+
+# set seed to make random replicates reproducible
+set.seed(4)
+# set population size
+N <- 100
+# set starting allele frequency
+p1<-0.5
+# set a number of generations to simulate
+gens <- 100
+# set a number of replicate simulations to run
+reps <- 500
+colors<-rainbow(reps)
+# initial population
+nA2 <- round(2*N*p1)
+nA1 <- 2*N-nA2
+pop1 <- c(rep("A1",nA1),rep("A2", nA2))
+
+Ht<- matrix(nrow=gens+1, ncol=reps)
+dim(Ht)
+
+# create object to store final allele frequencies
+freqs1 <- numeric()
+# create plot to illustrate allele frequencies over time
+plot(x=NULL, y=NULL, xlim=c(0,gens),ylim=c(0,1), xlab="generation", ylab="allele frequency")
+
+# loop through replicates:
+for(i in 1:reps){
+  p <- p1
+  Ht[1,i]<-2*p*(1-p)
+  pop <- pop1
+  # loop through generations:
+  for(j in 1:gens){
+    newpop <- sample(pop, size=length(pop), replace=TRUE)
+    newp <- sum(newpop=="A2")/length(newpop)
+    Ht[(j+1),i]<-2*newp *(1-newp)
+    p<-c(p, newp)
+    pop<- newpop
+  }
+  freqs1[i] <- p[gens]
+ # lines(x=0:gens, y=p, lwd=2, col=colors[i])
+}
+table(freqs1)
+mean((freqs1))
+
+Hm<-rowMeans(Ht)
+# specify a starting gene diversity
+H0 <- 0.5
+# Create an object to hold the gene diversities for all generations
+Ht <- matrix(ncol=3, nrow=gens+1)
+Ht[1,]<- rep(H0,3)
+head(Ht)
+
+# loop through generations
+for(i in 1:gens){
+  Ht[i+1,] <- (1-1/(2*N))*Ht[i,]
+}
+# because we started with generation zero
+generations <- 0:gens
+# now plot
+
+
+
+
+#Q5
+
+N1 <- 1000000
+t1 <- 6/7
+t2<- 1/7
+N2<-50
+
+Ne<-1/ ((t1/N1)+(t2/N2))
+#349.895
+
+plot(gen,pop_sizes, xlab="Generation", ylab="Population size", type="b")
+abline(h=mean(pop_sizes))
+
+# all time fractions are 1/(number of generations)
+hm <- 1/sum(ti/pop_sizes)
+abline(h=hm, lty=2)
+mtext("avg\nN", side=4, line=.5, las=1, at=mean(pop_sizes))
+mtext("Ne", side=4, line=.5, las=1, at=hm)
+
+
+
+
+
+
+
+
+
+
+
+
