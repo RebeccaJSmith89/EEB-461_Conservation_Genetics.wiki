@@ -214,16 +214,17 @@ generations <- 0:gens
 
 ```
 
-N1 <- 1000000
-t1 <- 6/7
-t2<- 1/7
-N2<-50
+N1 <- 1000000 #starting population size
+N2<-50 # population after an ENSO event
+t1 <- 6/7 # years before the event
+t2<- 1/7 #year of the event 
+
 
 Ne<-1/ ((t1/N1)+(t2/N2))
 #349.895
 
 ```
-
+Here we are going after the harmonic mean. 
 
 
 
