@@ -212,6 +212,8 @@ generations <- 0:gens
 
 ##Q5 What is the effective population size of a species of butterfly that usually has 1 million individuals, but once every seven years the population drops to 50 because of ENSO events?
 
+```
+
 N1 <- 1000000
 t1 <- 6/7
 t2<- 1/7
