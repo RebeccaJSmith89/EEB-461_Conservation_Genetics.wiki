@@ -143,6 +143,59 @@ text(x=80, y=.55, "N=500")
 
 ![Hw3_drift_q4](https://user-images.githubusercontent.com/111791659/220381266-ab010c35-d3c0-4070-8df5-5aa383e7523d.jpeg)
 
+## Dr. Fitzpatrick's approach to this question
+
+```
+# specify an arbitary number of generations to look at
+gens <- 100
+# specify an arbitrary population size
+N <- 10
+# specify a starting gene diversity
+H0 <- 0.5
+# Create an object to hold the gene diversities for all generations
+Ht <- H0
+# loop through generations
+for(i in 1:gens){
+  Ht[i+1] <- (1-1/(2*N))*Ht[i]
+}
+# because we started with generation zero
+generations <- 0:gens
+# now plot
+plot(generations, Ht, type="l", main="Decay of heterozygosity for N=10")
+
+
+# use stochistic simulations to compare expected value (above) to average across simulation replicates
+
+# set population size to same as above (this is important!)
+N <- 10
+# set starting allele frequency to start with H = 0.5, the allele frequency must be 0.5
+p1 <- 0.5
+# set a number of generations to simulate
+gens <- 100
+# set a number of replicate simulations to run
+reps <- 500
+
+# create object to store heterozygosities
+# To get an average across replicates, we have to save every replicate, so I like a matrix with rows=generations and columns=replicates
+Hs <- matrix(nrow = gens+1, ncol = reps) # gens + 1 because we have set it up to add 100 generations onto the initial value
+for(i in 1:reps){
+  p <- p1
+  Hs[1,i] <- 2*p1*(1-p1)
+  for(j in 1:gens){
+    k <- rbinom(n=1, size=2*N, prob=p[j]) #note we have to index p so we always use the current value
+    f <- k/(2*N)
+    p <- c(p, f)
+    Hs[(j+1),i] <- 2*f*(1-f) # save the new H in the next row (j+1) and ith column
+  }
+}
+
+# get the average H over time (average for each generation across replicates)
+Hm <- rowMeans(Hs)
+# compare on a graph
+plot(0:gens,Hm, xlab="generation", ylab="Heterozygosity", main="N=10")
+lines(0:gens, Ht, lwd=2, col="red")
+
+```
 
 ###bonus BONUS: Go back to your stochastic simulations and graph average heterozygosity over time. How well does it match the expected decay?
 **Becca needs to finish this code still**
