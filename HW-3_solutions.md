@@ -144,7 +144,10 @@ text(x=80, y=.55, "N=500")
 ![Hw3_drift_q4](https://user-images.githubusercontent.com/111791659/220381266-ab010c35-d3c0-4070-8df5-5aa383e7523d.jpeg)
 
 
-#bonus BONUS: Go back to your stochastic simulations and graph average heterozygosity over time. How well does it match the expected decay?
+###bonus BONUS: Go back to your stochastic simulations and graph average heterozygosity over time. How well does it match the expected decay?
+**Becca needs to finish this code still**
+
+```
 
 # set seed to make random replicates reproducible
 set.seed(4)
@@ -205,10 +208,9 @@ for(i in 1:gens){
 generations <- 0:gens
 # now plot
 
+```
 
-
-
-#Q5
+##Q5 What is the effective population size of a species of butterfly that usually has 1 million individuals, but once every seven years the population drops to 50 because of ENSO events?
 
 N1 <- 1000000
 t1 <- 6/7
@@ -217,16 +219,6 @@ N2<-50
 
 Ne<-1/ ((t1/N1)+(t2/N2))
 #349.895
-
-plot(gen,pop_sizes, xlab="Generation", ylab="Population size", type="b")
-abline(h=mean(pop_sizes))
-
-# all time fractions are 1/(number of generations)
-hm <- 1/sum(ti/pop_sizes)
-abline(h=hm, lty=2)
-mtext("avg\nN", side=4, line=.5, las=1, at=mean(pop_sizes))
-mtext("Ne", side=4, line=.5, las=1, at=hm)
-
 
 ```
 
