@@ -161,14 +161,25 @@ for(i in 1:100){
 }
 lines(sim10$exp, col="red", lwd=2)
 text(10,0.95, "N=10")
-
+```
 
 ![HW4_Q3](https://user-images.githubusercontent.com/111791659/221632490-549173db-97ad-40fa-bc59-72f083819fb6.jpeg)
 
 ## now find out how many times mutation was lost / fixed
 
 ```
+sum(sim10000$sim[101,]==1)
+## [1] 0
+sum(sim1000$sim[101,]==1)
+## [1] 0
+sum(sim100$sim[101,]==1); sum(sim100$sim[101,]==0)
+## [1] 2
+## [1] 97
+sum(sim10$sim[101,]==1); sum(sim10$sim[101,]==0)
+## [1] 74
+#[1] 126
 
+```
 
 
 #4. Same as #3 but with a starting allele frequency of 0.5 and selection coeficient: s = 0.25 (4 graphs)
