@@ -68,10 +68,8 @@ lines(0:gens,p)
 
 2. For relative fitness (wij=Wij/Wmax), (a) what values of h correspond to heterozygote advantage? (b) What values of h correspond to heterozygote disadvantage?
 
-#ht advantage
- #strong selection coefficient would lead to a decrease in one alllele (A1 or A2), thus heterzygote disadvanatge; h < 0
-#weak selection coefficient would lead to stable state = het advanatage, 
-#h > 1
+heterzygote disadvanatge h < 0
+het advanatage h > 1
  
 
 
