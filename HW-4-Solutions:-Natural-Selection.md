@@ -117,18 +117,12 @@ selection.fn <- function(p, s, h, N, gen, reps){
 ```
 set.seed(42)
 
-# initial allele frequency with a mutation
-p0 <- 1/(2*N)
-# population size
-sim10000 <- selection.fn(p=p0, s=0.1, h=0.5, N=10000, gen=100, reps=200)
-sim1000 <- selection.fn(p=p0, s=0.1, h=0.5, N=1000, gen=100, reps=200)
-sim100 <- selection.fn(p=p0, s=0.1, h=0.5, N=100, gen=100, reps=200)
-sim10 <- selection.fn(p=p0, s=0.1, h=0.5, N=10, gen=100, reps=200)
+# initial allele frequency with a mutation (1/2N) 
 
-# convert to w's because 
-w11 <- 1
-w12 <- 1+h*s
-w22 <- 1+s
+sim10000 <- selection.fn(p=1/20000, s= 0.1, h=0.5, N=10000, gen=100, reps=200)
+sim1000 <- selection.fn(p=1/2000, s=0.1, h=0.5, N=1000, gen=100, reps=200)
+sim100 <- selection.fn(p=1/200, s=0.1, h=0.5, N=100, gen=100, reps=200)
+sim10 <- selection.fn(p=1/20, s=0.1, h=0.5, N=10, gen=100, reps=200)
 
 # initialize plot
 plot(x=NULL, y=NULL, xlim=c(0,100), ylim=c(0,1), xlab="Generation", ylab="Allele frequency", main="Positive selection and drift")
@@ -162,8 +156,9 @@ for(i in 1:100){
 lines(sim10$exp, col="red", lwd=2)
 text(10,0.95, "N=10")
 ```
+![HW4_Q3](https://user-images.githubusercontent.com/111791659/221650544-1a446e34-3530-4e1a-9af5-be77d42ce6f5.jpeg)
 
-![HW4_Q3](https://user-images.githubusercontent.com/111791659/221632490-549173db-97ad-40fa-bc59-72f083819fb6.jpeg)
+
 
 ## now find out how many times mutation was lost / fixed
 
@@ -173,29 +168,28 @@ sum(sim10000$sim[101,]==1)
 sum(sim1000$sim[101,]==1)
 ## [1] 0
 sum(sim100$sim[101,]==1); sum(sim100$sim[101,]==0)
-## [1] 2
-## [1] 97
+## [1] 4
+## [1] 173
 sum(sim10$sim[101,]==1); sum(sim10$sim[101,]==0)
-## [1] 74
-#[1] 126
+## [1] 24
+#[1] 176
+
+### these numbers could be slightly different if we didn't set the seed the same. I kept it consistent with Dr. F notes.
 
 ```
 
 
 #4. Same as #3 but with a starting allele frequency of 0.5 and selection coeficient: s = 0.25 (4 graphs)
 
+
+```
 # initial allele frequency with a mutation
 p0 <- .5
 # population size
-sim10000 <- selection.fn(p=p0, s= -0.05, h=0.5, N=10000, gen=100, reps=200)
-sim1000 <- selection.fn(p=p0, s=-0.05, h=0.5, N=1000, gen=100, reps=200)
-sim100 <- selection.fn(p=p0, s=-0.05, h=0.5, N=100, gen=100, reps=200)
-sim10 <- selection.fn(p=p0, s=-0.05, h=0.5, N=10, gen=100, reps=200)
-
-# convert to w's
-w11 <- 1
-w12 <- 1+h*s
-w22 <- 1+s
+sim10000 <- selection.fn(p=p0, s= 0.25, h=0.5, N=10000, gen=100, reps=200)
+sim1000 <- selection.fn(p=p0, s=0.25, h=0.5, N=1000, gen=100, reps=200)
+sim100 <- selection.fn(p=p0, s=0.25, h=0.5, N=100, gen=100, reps=200)
+sim10 <- selection.fn(p=p0, s=0.25, h=0.5, N=10, gen=100, reps=200)
 
 # initialize plot
 plot(x=NULL, y=NULL, xlim=c(0,100), ylim=c(0,1), xlab="Generation", ylab="Allele frequency", main="Positive selection and drift")
@@ -229,28 +223,66 @@ for(i in 1:100){
 lines(sim10$exp, col="red", lwd=2)
 text(10,0.95, "N=10")
 
+```
 
 
+![HW4_Q4](https://user-images.githubusercontent.com/111791659/221651613-42cf51db-2aa1-44c2-a038-4e39b192b066.jpeg)
 
+and then.. how many times does the advantage allele get lost / fixed in each population size...
+```
+sum(sim10000$sim[101,]==1)
+## [1] 180
+sum(sim1000$sim[101,]==1)
+## [1] 190
+sum(sim100$sim[101,]==1); sum(sim100$sim[101,]==0)
+## [1] 200
+## [1] 0
+sum(sim10$sim[101,]==1); sum(sim10$sim[101,]==0)
+## [1] 185 fixed, 15 lost
 
+```
 
 #5. Same as #4, but s = 0.05
 #same code, just change S and save 
 
+![HW4_Q5](https://user-images.githubusercontent.com/111791659/221652315-9ace73af-45fc-44ee-962c-f2b6b20172f8.jpeg)
+
+```
+
+sum(sim10000$sim[101,]==1)
+## [1] 0
+sum(sim1000$sim[101,]==1)
+## [1] 0
+sum(sim100$sim[101,]==1); sum(sim100$sim[101,]==0)
+## [1] 76
+## [1] 1
+sum(sim10$sim[101,]==1); sum(sim10$sim[101,]==0)
+## [1] 119 fixed, 79 lost
+
+```
 
 #BONUS: Same as #4, and #5, but s = -0.05
 #same code, just change S and save
+![HW4_QB1](https://user-images.githubusercontent.com/111791659/221653021-eaa9dba9-783e-4eaf-ad2b-cafa9f038a31.jpeg)
+
+```
+
+
+sum(sim10000$sim[101,]==1)
+## [1] 0
+sum(sim1000$sim[101,]==1)
+## [1] 0
+sum(sim100$sim[101,]==1); sum(sim100$sim[101,]==0)
+## [1] 0
+## [1] 93
+sum(sim10$sim[101,]==1); sum(sim10$sim[101,]==0)
+## [1] 84 fixed, 115 lost
+
+```
+
 
 
 #BONUS BONUS: For each of the above (16 conditions) how many times was the new allele fixed and how many times was it lost? 
 ##how many times was mutation lost or fixed
 
-sum(sim10000$sim[101,]==1)
-## 0
-sum(sim1000$sim[101,]==1)
-## 0
-sum(sim100$sim[101,]==1); sum(sim100$sim[101,]==0)
-## fixed 2; lost 97
-
-sum(sim10$sim[101,]==1); sum(sim10$sim[101,]==0)
-# fixed 0, lost 200
+I put this within each condition above
