@@ -67,9 +67,11 @@ lines(0:gens,p)
 ```
 
 2. For relative fitness (wij=Wij/Wmax), (a) what values of h correspond to heterozygote advantage? (b) What values of h correspond to heterozygote disadvantage?
+**ask for a verbal explanation**
 
-heterzygote disadvanatge h < 0
-het advanatage h > 1
+
+heterzygote disadvanatge h > 0
+het advanatage h < 1
  
 
 
